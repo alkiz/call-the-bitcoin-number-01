@@ -17,6 +17,13 @@ const LINE =
 
 const OUT = "/output/entry.txt";
 
+// The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 280
+// characters, not only whitespace. Fail loudly here rather than shipping
+// an entry the gate would refuse.
+if (LINE.length < 1 || LINE.length > 280 || !LINE.trim()) {
+  throw new Error(`entry line is ${LINE.length} characters; the gate needs 1-280`);
+}
+
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, LINE, "utf8");
 console.log(`wrote ${LINE.length} characters to ${OUT}`);
